@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.16)
+project(ComputerGraphics LANGUAGES CXX)
+
+find_package(OpenGL REQUIRED)
+find_package(GLUT REQUIRED)
+if(NOT TARGET OpenGL::GLU)
+    message(FATAL_ERROR "GLU is required. Install the OpenGL utility library development package.")
+endif()
+
+add_executable(geometric_whale Q1-Geometric-Whale/main.cpp)
+add_executable(hot_air_balloon Q2-Hot-Air-Balloon/main.cpp)
+add_executable(carousel Q3-Carousel/main.cpp)
+
+foreach(program IN ITEMS geometric_whale hot_air_balloon carousel)
+    target_compile_features(${program} PRIVATE cxx_std_11)
+    target_link_libraries(${program} PRIVATE OpenGL::GL OpenGL::GLU GLUT::GLUT)
+    if(WIN32)
+        target_compile_definitions(${program} PRIVATE NOMINMAX)
+    endif()
+endforeach()
