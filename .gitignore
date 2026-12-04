@@ -1,0 +1,12 @@
+/build/
+/build-*/
+/cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+*.depend
+*.layout
+*.o
+*.obj
+*.exe
+.vs/
+.DS_Store
